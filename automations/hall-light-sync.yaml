@@ -1,0 +1,34 @@
+alias: Hall Light - Synchronise wall panels
+description: >
+  Mirrors a physical state change from Kitchen Hall, Terrace Hall, or Laundry
+  Hall to Zigbee group 0x0001.
+triggers:
+  - trigger: state
+    entity_id:
+      - light.kitchen_dining_light
+      - light.stairwell_top_hall
+      - light.laundry_hall
+    to:
+      - 'on'
+  - trigger: state
+    entity_id:
+      - light.kitchen_dining_light
+      - light.stairwell_top_hall
+      - light.laundry_hall
+    to:
+      - 'off'
+conditions:
+  - condition: template
+    value_template: |
+      {{ trigger.from_state is not none
+         and trigger.to_state is not none
+         and trigger.from_state.state != trigger.to_state.state }}
+actions:
+  - action: zha.issue_zigbee_group_command
+    data:
+      group: 1
+      cluster_id: 6
+      cluster_type: in
+      command: '{{ 1 if trigger.to_state.state == ''on'' else 0 }}'
+mode: queued
+max: 10
