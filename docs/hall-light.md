@@ -7,12 +7,12 @@ Three Tuya Zigbee wall panels control one hall light from three places. Home Ass
 | Location | Panel | Hall gang | Entity | Notes |
 |---|---|---|---|---|
 | Kitchen | Tuya TS0004 (4 gang) | Position 1, endpoint 1 | `light.kitchen_dining_light` | Wired to the actual hall light. This is the source of truth for state. |
-| Stairwell Top | Tuya 3 gang | Position 1, endpoint 1 | `light.stairwell_top_hall` | Replaced the Terrace panel in Dec 2026. Mirror control only. |
+| Stairwell Top | Tuya TS0003 (3 gang) | Position 1, endpoint 1 | `light.stairwell_top_hall` | Replaced the Terrace panel in Dec 2026. Mirror control only. |
 | Laundry | Tuya TS0003 (3 gang) | Position 3, endpoint 3 | `light.laundry_hall` | Mirror control only. |
 
 - Coordinator: SLZB-06M, running ZHA.
 - Home Assistant runs in Docker on a Synology DS1815+.
-- Extra gangs on each panel are free for other automations, such as chandelier dimming.
+- Extra gangs on each panel are free for other automations.
 
 ## How it works
 
